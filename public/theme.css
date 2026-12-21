@@ -137,5 +137,13 @@ input[type=text],input[type=url],input[type=email],input[type=password],select,t
 .panel,.note{border-radius:var(--r-sm)}
 footer.note h3{border-top-color:var(--line)}footer.note a{color:var(--accent-ink)}
 
+/* ---------- Responsive guards ---------- */
+.layout>*{min-width:0}
+@media (max-width:880px){.layout{grid-template-columns:minmax(0,1fr)!important}}
+.card,.specimen,.analysis-card,.trend-card{overflow-wrap:anywhere}
+img,svg,video{max-width:100%}
+.lab-grid>*,.notes>*{min-width:0}
+@media (max-width:640px){.lab-grid,.notes{grid-template-columns:minmax(0,1fr)!important}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.tab-nav{position:static}.masthead{background:#fff!important}.masthead h1.title{color:#000!important}}
