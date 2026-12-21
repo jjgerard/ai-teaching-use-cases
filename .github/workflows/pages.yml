@@ -1,7 +1,8 @@
 name: Deploy to GitHub Pages
+# Manual only. The live site currently deploys straight from the master branch (Pages source: branch),
+# via the redirect in /index.html. To use this build instead, set Settings > Pages > Source to
+# 'GitHub Actions' and re-add the push trigger below.
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
 permissions:
   contents: read
