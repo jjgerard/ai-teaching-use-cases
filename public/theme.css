@@ -68,16 +68,25 @@ input,select,textarea,button{font-family:inherit}
 .tally .big{color:#fff!important;font-weight:800}
 .contribute-btn{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.30)!important;border-radius:var(--r-sm);
   box-shadow:none;text-transform:none;letter-spacing:.01em;font-size:.82rem;font-weight:700;padding:.7rem 1.1rem;transition:background .15s}
+.contribute-btn.add-btn{font-size:.74rem;font-weight:600;padding:.4rem .75rem}
 .contribute-btn:hover{background:rgba(255,255,255,.26)!important}
 .tab-nav{position:sticky;top:0;z-index:60;background:var(--band)!important;
-  border:0!important;border-top:1px solid rgba(255,255,255,.12)!important;box-shadow:none;font-family:var(--face-body)!important}
+  border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;box-shadow:none;font-family:var(--face-body)!important}
 .tab-nav-inner{padding-top:0;padding-bottom:0}
 .tab-nav-links{gap:0}
 .tab-link{color:var(--band-muted)!important;font-size:.84rem;font-weight:600;padding:.85rem 1rem;margin:0;border:0;border-bottom:2px solid transparent;border-radius:var(--r-sm);transition:background .15s,color .15s}
 .tab-link:hover{background:rgba(255,255,255,.10);color:#fff!important}
 .tab-link.active{background:rgba(255,255,255,.12);color:#fff!important;border-bottom:2px solid #8fdcd5;box-shadow:none}
 .tab-nav-toggle-bar{background:var(--band-muted)!important}
-@media (max-width:640px){.tab-nav{position:static}.tab-link{border-bottom:1px solid rgba(255,255,255,.12);padding:.8rem .6rem}.tab-link.active{border-left:3px solid #8fdcd5;border-bottom:1px solid rgba(255,255,255,.12)}}
+@media (max-width:640px){
+  /* page links stay in one row at the top, scrolling sideways if they don't fit; no hamburger */
+  .tab-nav-toggle{display:none!important}
+  .tab-nav-inner{padding:0 .5rem}
+  .tab-nav-links,.tab-nav.open .tab-nav-links{display:flex!important;flex-direction:row;flex-wrap:nowrap;flex-basis:100%;gap:0;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tab-nav-links::-webkit-scrollbar{display:none}
+  .tab-link{flex:0 0 auto;padding:.85rem .8rem;border-left:0;border-bottom:2px solid transparent}
+  .tab-link.active{border-left:0;border-bottom:2px solid #8fdcd5}
+}
 
 /* ---------- Rounded tiles ---------- */
 .card,.queue-card,.lead-card,.login-card,.modal,.trend-card,.analysis-card,.panel,.success-panel,.pending-box,.stat-strip,.study-panel,.facet-panel{
