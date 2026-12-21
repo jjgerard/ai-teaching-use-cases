@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Research trends — Field Notes</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   .trends-back-link { font-size: 0.8rem; color: var(--ink-faint); text-decoration: none; display: inline-block; }
@@ -363,7 +363,7 @@
     .assoc-layout { grid-template-columns: 1fr; }
   }
 </style>
-<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="masthead">
@@ -387,7 +387,7 @@
 </div>
 
 <div class="layout">
-  <a class="trends-back-link" href="/ai-for-research">&larr; Back to Research Case Studies</a> <span style="color:var(--ink-faint)">&middot;</span> <a class="trends-back-link" href="/analyses">All analyses</a>
+  <a class="trends-back-link" href="ai-for-research.html">&larr; Back to Research Case Studies</a> <span style="color:var(--ink-faint)">&middot;</span> <a class="trends-back-link" href="analyses.html">All analyses</a>
 
   <p id="loadStatus" style="color: var(--ink-faint); font-size: 0.85rem;">Loading catalog data…</p>
 
@@ -1091,7 +1091,7 @@ function boot(){
 }
 </script>
 <script>
-fetch("/api/catalog")
+fetch("catalog.json")
   .then(function(res){
     if (!res.ok) throw new Error("HTTP " + res.status);
     return res.json();

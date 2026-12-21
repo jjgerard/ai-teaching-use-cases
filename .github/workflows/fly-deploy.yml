@@ -1,10 +1,10 @@
 # See https://fly.io/docs/app-guides/continuous-deployment-with-github-actions/
 
 name: Fly Deploy
+# Manual only: the site now lives on GitHub Pages (see pages.yml). Run this by hand to redeploy the
+# server version with submissions and the admin dashboard.
 on:
-  push:
-    branches:
-      - master
+  workflow_dispatch:
 jobs:
   deploy:
     name: Deploy app

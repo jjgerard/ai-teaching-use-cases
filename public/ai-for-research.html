@@ -1,9 +1,9 @@
 <title>Field Notes — AI-Assisted Research Case Studies</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/shared.css">
-<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="theme.css">
 
 <div class="masthead">
   <div class="masthead-inner">
@@ -18,8 +18,8 @@
         <span class="cap">Case studies</span>
       </div>
       <div class="tally-actions">
-        <a class="contribute-btn" href="/submit">+ Suggest a case study</a>
-        <a class="contribute-btn" href="/research-trends">📊 View trends</a>
+        <a class="contribute-btn" href="about.html#who-built-this">Add or edit a case study: contact the site owner</a>
+        <a class="contribute-btn" href="research-trends.html">📊 View trends</a>
       </div>
     </div>
   </div>
@@ -33,11 +33,11 @@
       <span class="tab-nav-toggle-bar"></span>
     </button>
     <div class="tab-nav-links" id="tabNavLinks">
-      <a class="tab-link" href="/">Teaching Case Studies</a>
-      <a class="tab-link active" href="/ai-for-research">Research Case Studies</a>
-      <a class="tab-link" href="/reducing-ai-use">Reducing AI (mis)use</a>
-      <a class="tab-link" href="/analyses">Analyses</a>
-      <a class="tab-link" href="/about">About</a>
+      <a class="tab-link" href="./">Teaching Case Studies</a>
+      <a class="tab-link active" href="ai-for-research.html">Research Case Studies</a>
+      <a class="tab-link" href="reducing-ai-use.html">Reducing AI (mis)use</a>
+      <a class="tab-link" href="analyses.html">Analyses</a>
+      <a class="tab-link" href="about.html">About</a>
     </div>
   </div>
 </nav>
@@ -52,27 +52,6 @@
   })();
 </script>
 
-<div class="modal-overlay hidden" id="editRequestOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editRequestTitle">
-    <div class="modal-head">
-      <h2 id="editRequestTitle">Request an edit</h2>
-      <button class="modal-close" id="closeEditRequest" type="button">✕ Close</button>
-    </div>
-    <p class="modal-sub" id="editRequestEntryTitle"></p>
-    <div class="field-row">
-      <label for="er-email">Your email *</label>
-      <input type="email" id="er-email" placeholder="you@example.com">
-    </div>
-    <div class="field-row">
-      <label for="er-desc">Describe the requested edit *</label>
-      <textarea id="er-desc" placeholder="What should change? You can also request that this entry be removed entirely."></textarea>
-    </div>
-    <div id="editRequestFeedback"></div>
-    <div class="export-row">
-      <button class="primary-btn" id="submitEditRequest" type="button">Send request</button>
-    </div>
-  </div>
-</div>
 
 <div class="layout">
   <aside class="rail" id="rail">
@@ -326,10 +305,9 @@ function render() {
         <span class="pill repo">${s.reg}</span>
       </div>
       <div class="card-footer">
-        <button class="edit-request-btn" type="button">Request an edit</button>
+        <a class="edit-request-btn" href="about.html#who-built-this">Contact the site owner to edit</a>
       </div>
     `;
-    art.querySelector(".edit-request-btn").addEventListener("click", () => openEditRequest(s));
     resultsEl.appendChild(art);
   });
 }
@@ -371,7 +349,7 @@ document.addEventListener("keydown", e => {
 });
 
 async function loadData() {
-  const res = await fetch("/api/catalog");
+  const res = await fetch("catalog.json");
   const data = await res.json();
   REPOS = data.repos;
   S = data.entries.filter(e => e.th === THEME);
@@ -380,55 +358,5 @@ async function loadData() {
 }
 loadData();
 
-const editRequestOverlay = document.getElementById("editRequestOverlay");
-let editRequestTarget = null;
 
-function openEditRequest(entry) {
-  editRequestTarget = entry;
-  document.getElementById("editRequestEntryTitle").textContent = entry.t;
-  document.getElementById("er-email").value = "";
-  document.getElementById("er-desc").value = "";
-  document.getElementById("editRequestFeedback").innerHTML = "";
-  editRequestOverlay.classList.remove("hidden");
-}
-function closeEditRequest() { editRequestOverlay.classList.add("hidden"); }
-
-document.getElementById("closeEditRequest").addEventListener("click", closeEditRequest);
-editRequestOverlay.addEventListener("click", e => { if (e.target === editRequestOverlay) closeEditRequest(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !editRequestOverlay.classList.contains("hidden")) closeEditRequest(); });
-
-document.getElementById("submitEditRequest").addEventListener("click", async () => {
-  const feedbackEl = document.getElementById("editRequestFeedback");
-  const email = document.getElementById("er-email").value.trim();
-  const description = document.getElementById("er-desc").value.trim();
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    feedbackEl.innerHTML = `<div class="badge bad">Please enter a valid email address.</div>`;
-    return;
-  }
-  if (!description) {
-    feedbackEl.innerHTML = `<div class="badge bad">Please describe the requested edit.</div>`;
-    return;
-  }
-  const btn = document.getElementById("submitEditRequest");
-  btn.disabled = true;
-  try {
-    const res = await fetch("/api/edit-requests", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email,
-        description,
-        entryId: editRequestTarget.id,
-        entryTitle: editRequestTarget.t,
-        entryUrl: editRequestTarget.u,
-      }),
-    });
-    if (!res.ok) throw new Error("failed");
-    feedbackEl.innerHTML = `<div class="badge ok">Sent — you'll get a confirmation email shortly.</div>`;
-    setTimeout(closeEditRequest, 1600);
-  } catch (err) {
-    feedbackEl.innerHTML = `<div class="badge bad">Something went wrong — please try again in a moment.</div>`;
-  }
-  btn.disabled = false;
-});
 </script>
