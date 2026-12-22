@@ -141,6 +141,7 @@ input[type=text],input[type=url],input[type=email],input[type=password],select,t
 .ghost-btn:hover,.reset-btn:hover,.edit-request-btn:hover,.modal-close:hover,.logout-btn:hover{background:var(--accent-soft)!important}
 .edit-request-btn{color:var(--ink-faint);border-color:var(--line-strong)!important}
 .back-link,.trends-back-link{color:var(--accent-ink)}
+.trends-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;color:var(--ink-faint)}
 .pill,.badge,.status-pill,.source-badge,.lift-badge{border-radius:4px;font-weight:700}
 .pill.year,.pill.repo{background:transparent;border:1px solid var(--line-strong)}
 .study-tab,.status-tab,.chip{border-radius:var(--r)!important;background:var(--paper-raised);border:1px solid var(--line-strong);box-shadow:none;transition:background .15s,border-color .15s}
