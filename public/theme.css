@@ -57,11 +57,17 @@ input,select,textarea,button{font-family:inherit}
 .big,.cap,.count,.fcount,.results-count,td,th,.stat,.tbar-val{font-variant-numeric:tabular-nums}
 
 /* ---------- Top: plain navy masthead and sticky nav ---------- */
-.masthead{background:var(--top)!important;position:relative;overflow:hidden;padding-top:2rem!important;padding-bottom:2.2rem!important}
+.masthead{background:var(--top)!important;position:relative;overflow:hidden;padding-top:.9rem!important;padding-bottom:1rem!important}
 .masthead::before{display:none}
 .masthead::after{display:none}
 .masthead>*{position:relative;z-index:1}
-.masthead h1.title,h1.title{font-weight:800!important;font-size:clamp(1.7rem,3.2vw,2.5rem)!important;letter-spacing:-.045em;line-height:1.1;color:#fff!important}
+.masthead h1.title,h1.title{font-weight:800!important;font-size:clamp(1.35rem,2.6vw,1.8rem)!important;letter-spacing:-.04em;line-height:1.1;margin-bottom:.25rem!important;color:#fff!important}
+.masthead .catalog-mark{margin-bottom:.2rem!important}
+.masthead .lede{font-size:.82rem!important;line-height:1.4!important}
+.tally .big{font-size:1.5rem!important}
+.tally .cap{margin-top:.1rem!important}
+.tally-actions{flex-direction:row!important;flex-wrap:wrap;justify-content:flex-end;gap:.4rem!important}
+.tally-actions .contribute-btn{padding:.35rem .7rem!important;font-size:.74rem!important}
 .lede{line-height:1.55}
 .masthead .lede{color:var(--sky)!important}
 .catalog-mark,.tally .cap{color:#c1d0d3!important}.catalog-mark::before{background:#8fdcd5}
@@ -74,18 +80,25 @@ input,select,textarea,button{font-family:inherit}
   border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;box-shadow:none;font-family:var(--face-body)!important}
 .tab-nav-inner{padding-top:0;padding-bottom:0}
 .tab-nav-links{gap:0}
-.tab-link{color:var(--band-muted)!important;font-size:.84rem;font-weight:600;padding:.85rem 1rem;margin:0;border:0;border-bottom:2px solid transparent;border-radius:var(--r-sm);transition:background .15s,color .15s}
+.tab-link{color:var(--band-muted)!important;font-size:.8rem;font-weight:600;padding:.6rem .9rem;margin:0;border:0;border-bottom:2px solid transparent;border-radius:var(--r-sm);transition:background .15s,color .15s}
 .tab-link:hover{background:rgba(255,255,255,.10);color:#fff!important}
 .tab-link.active{background:rgba(255,255,255,.12);color:#fff!important;border-bottom:2px solid #8fdcd5;box-shadow:none}
 .tab-nav-toggle-bar{background:var(--band-muted)!important}
 @media (max-width:640px){
-  /* page links stay in one row at the top, scrolling sideways if they don't fit; no hamburger */
+  /* all page links visible at the top, wrapping onto a second row if needed; compact masthead */
   .tab-nav-toggle{display:none!important}
-  .tab-nav-inner{padding:0 .5rem}
-  .tab-nav-links,.tab-nav.open .tab-nav-links{display:flex!important;flex-direction:row;flex-wrap:nowrap;flex-basis:100%;gap:0;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .tab-nav-links::-webkit-scrollbar{display:none}
-  .tab-link{flex:0 0 auto;padding:.85rem .8rem;border-left:0;border-bottom:2px solid transparent}
+  .tab-nav-inner{padding:0 .4rem}
+  .tab-nav-links,.tab-nav.open .tab-nav-links{display:flex!important;flex-direction:row;flex-wrap:wrap;flex-basis:100%;gap:0;padding:0}
+  .tab-link{flex:1 1 auto;text-align:center;padding:.5rem .55rem;font-size:.72rem;border-left:0;border-bottom:2px solid transparent;margin:0}
   .tab-link.active{border-left:0;border-bottom:2px solid #8fdcd5}
+  .masthead{padding-top:.6rem!important;padding-bottom:.7rem!important}
+  .masthead .lede{font-size:.76rem!important}
+  .masthead-inner{gap:.5rem 1rem!important}
+  .masthead .lede{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .masthead .lede br{display:none}
+  .tally{gap:.6rem;width:100%;justify-content:space-between}.tally .big{font-size:1.25rem!important}
+  .tally .cap{font-size:.55rem!important}
+  .tally-count{display:flex;align-items:baseline;gap:.4rem;text-align:left}
 }
 
 /* ---------- Rounded tiles ---------- */
