@@ -1,0 +1,16 @@
+name: Deploy Fly redirect
+# Manual only. Deploys fly-redirect/ to the case-study-catalog Fly app so the old
+# fly.dev URL redirects to the GitHub Pages site. Run from the Actions tab.
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    name: Deploy redirect
+    runs-on: ubuntu-latest
+    concurrency: deploy-group
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --remote-only --config fly-redirect/fly.toml --dockerfile fly-redirect/Dockerfile fly-redirect
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
