@@ -1,13 +1,34 @@
 # Case Study Catalog
 
-Live at [case-study-catalog.fly.dev](https://case-study-catalog.fly.dev). A public catalog
-of real examples of generative AI in higher education, in three collections (teaching,
-research, and reducing AI misuse), with a submission form, a password-gated dashboard for
-approving new entries before they go live, and a set of analyses built on the catalogs.
+Live at [jjgerard.github.io/ai-teaching-use-cases](https://jjgerard.github.io/ai-teaching-use-cases/).
+A public catalog of real examples of generative AI in higher education, in three collections
+(teaching, research, and reducing AI misuse), plus a set of analyses built on the catalogs.
 Every entry must describe something actually built, run or trialled, with a source link.
+
+> **Current status: static site on GitHub Pages.** The public site no longer takes
+> submissions. Pages read the pre-exported `public/catalog.json`, and the add/edit links point
+> to the contact details on the About page. The old Fly.io server (submission form, admin
+> dashboard, `/api/*`) is kept in this repo, unused, and described below. The old
+> `case-study-catalog.fly.dev` address is now a redirect-only app (see
+> [Hosting and redirect](#hosting-and-redirect)).
 
 The code is also usable as a starter template: fork it, replace the seed data and branding
 with your own topic, and deploy.
+
+## Hosting and redirect
+
+- **Site:** GitHub Pages, deployed from the `master` branch (root). The root `index.html`
+  redirects into `public/`. `.github/workflows/pages.yml` is an optional manual workflow for
+  the "GitHub Actions" Pages source.
+- **Updating the catalog data:** `public/catalog.json` is a snapshot exported from
+  `data/community.json`; regenerate and commit it when entries change.
+- **Old Fly address:** `fly-redirect/` is a tiny Node server that 301-redirects every request
+  to the Pages site. It runs on the Fly app `case-study-catalog`, stops itself when idle, and
+  has no volume. Deploy it by running the **Deploy Fly redirect** workflow (Actions tab), which
+  uses the `FLY_API_TOKEN` repo secret. Don't run a plain `flyctl deploy` from the repo root:
+  that would redeploy the full old server.
+
+## Server version (not deployed)
 
 - `GET /` — public catalog (search + facets)
 - `GET /submit` — public submission form
@@ -140,11 +161,12 @@ Visit `http://localhost:3000` (or whatever `PORT` you set).
 
 ### Auto-deploy on push
 
-`.github/workflows/fly-deploy.yml` runs `flyctl deploy --remote-only` on every push to
-`master`, authenticated with a `FLY_API_TOKEN` repo secret — a scoped deploy token
-(`fly tokens create deploy --app case-study-catalog`), not your full account token. Once
-that secret is set in the repo's GitHub Actions settings, `git push` is the whole deploy
-step; no manual `fly deploy` needed afterwards.
+There is no longer an automatic deploy. The old `fly-deploy.yml` workflow was removed, so
+pushing to `master` deploys nothing. Only the manual **Deploy Fly redirect** workflow
+(`.github/workflows/fly-redirect.yml`) exists, and it deploys `fly-redirect/`, not this
+server. It authenticates with a `FLY_API_TOKEN` repo secret, a scoped deploy token
+(`fly tokens create deploy --app case-study-catalog`). To run the full server again, deploy
+it by hand from the repo root with `fly deploy --remote-only`, which replaces the redirect.
 
 ### Important: persistence and cost
 
@@ -177,7 +199,7 @@ src/
   mailer.js   — Gmail SMTP notification on new submissions
   gitStore.js — commits data/community.json to GitHub on approve/edit/delete
 public/
-  catalog.html         — public browse/search page for the teaching catalog (fetches /api/catalog)
+  catalog.html         — public browse/search page for the teaching catalog (fetches catalog.json)
   ai-for-research.html — companion browse/search page for the research catalog
   reducing-ai-use.html — companion browse/search page for the "reducing AI (mis)use" catalog
   submit.html          — public submission form (posts to /api/submissions)
